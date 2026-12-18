@@ -1,0 +1,18 @@
+{% comment %} {% load static %} {% endcomment %}
+<!DOCTYPE html>
+<html>
+<head>
+    {% comment %} <link rel="stylesheet" href="{% static 'css/style.css' %}"> {% endcomment %}
+</head>
+<body>
+    <nav class="navbar">
+        <h1>Food</h1>
+        {% comment %} <div class="nav-links">
+            <a href="{% url 'food_list' %}">Home</a> {% endcomment %}
+            {% block content %}
+            {% endblock %}
+    </nav>
+</body>
+</head>
+</html>
+            

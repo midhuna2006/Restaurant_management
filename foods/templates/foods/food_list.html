@@ -1,0 +1,48 @@
+{% extends 'foods/base.html' %}
+{% block content %}
+{% if messages %}
+    {% for message in messages %}
+        <p>{{message}}</p>
+    {% endfor %}
+{% endif %}
+<h1>List of food</h1>
+<form method="GET">
+    <select name="category">
+        <option value="">All category</option>
+        {% for value,label in Food %}
+            <option value="{{value}}">{{label}}</option>
+            {% endfor %}
+    </select>
+    <button type="submit">Filter</button>
+</form>
+<form method="GET">
+    <input type="text" placeholder="Search foof by name"></input>
+    <button type="submit">Search</button>
+</form>
+<table border="1">
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Price</th>
+        <th>Food Type</th>
+        <th>Availability</th>
+        <th>Actions</th>
+    </tr>
+    {% for food in foods %}
+    <tr>
+        <td>{{food.name}}</td>
+        <td>{{food.category}}</td>    
+        <td>{{food.description}}</td>    
+        <td>{{food.price}}</td>    
+        <td>{{food.food_type}}</td>    
+        <td>{{food.availability}}</td>  
+        <td>
+            <a href="{% url 'food_detail' food.pk%}">View</a>
+            <a href="{% url 'food_update' food.pk %}">Update</a>
+            <a href="{% url 'food_delete' food.pk %}">Delete</a>
+    </tr>
+    {% endfor %}
+</table>
+<a href="{% url 'food_create' %}">Add</a>   
+{% endblock %} 

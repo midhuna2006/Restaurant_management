@@ -1,0 +1,27 @@
+{% extends 'foods/base.html' %}
+{% block content %}
+<h1>Add Foods</h1>
+<form method="POST">
+    {% csrf_token %}
+    <label>Name:</label>
+    <input type="text" placeholder="Enter name of the food" required>
+    <br><br>
+    <label>Category:</label>
+    <input type="text" placeholder="Enter the Category of the food" required>
+    <br><br>
+    <label>Description:</label>
+    <input type="text" placeholder="Enter description about the food" required>
+    <br><br>
+    <label>Price:</label>
+    <input type="number" step="0.01" placeholder="Enter price of the food" required>
+    <br><br>
+    <label>Food Type:</label>
+    <input type="text" placeholder="Enter type of the food" required>
+    <br><br>
+    <label>Availability:</label>
+    <input type="checkbox">
+    <br><br>
+    <button type="submit">Add</button>
+</form>
+{% endblock %}
+
